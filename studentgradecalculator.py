@@ -1,8 +1,16 @@
-marks = list(map(int, input("Enter marks: ").split()))
+marks = list(map(int, input("Enter marks (0-100): ").split()))
+
+if not marks:
+    print("Please enter at least one subject mark.")
+    exit()
+
+if any(mark < 0 or mark > 100 for mark in marks):
+    print("Marks must be between 0 and 100.")
+    exit()
 
 total = sum(marks)
 average = total / len(marks)
-percentage = (total / (len(marks) * 100)) * 100
+percentage = average
 
 if percentage >= 90:
     grade = "A+"
@@ -17,10 +25,7 @@ elif percentage >= 50:
 else:
     grade = "F"
 
-if percentage >= 40:
-    result = "Pass"
-else:
-    result = "Fail"
+result = "Pass" if percentage >= 40 else "Fail"
 
 print("\n===== STUDENT GRADE CALCULATOR =====")
 print("Total Marks :", total)
